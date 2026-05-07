@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="luxury">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow</title>
+
+    <!-- DaisyUI + Tailwind -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            boxShadow: {
+              soft: "0 20px 60px rgba(15, 23, 42, 0.18)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <div class="relative isolate overflow-hidden">
+      <div class="absolute inset-x-0 top-0 -z-10 h-[420px] bg-gradient-to-br from-violet-600/35 via-fuchsia-500/20 to-cyan-400/10 blur-3xl"></div>
+      <div class="absolute inset-x-0 bottom-0 -z-10 h-[320px] bg-gradient-to-t from-slate-900 via-slate-950 to-transparent"></div>
+
+      <main class="mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-4 py-10 sm:px-6 lg:px-8">
+        <div class="grid items-start gap-8 lg:grid-cols-[1fr_520px]">
+          <section class="space-y-6 pt-4 lg:pt-16">
+            <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200 backdrop-blur">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              Personal productivity workspace
+            </div>
+
+            <div class="space-y-4">
+              <h1 class="max-w-xl text-4xl font-semibold leading-tight text-white sm:text-5xl">
+                Organize your day with a cleaner, more focused task board.
+              </h1>
+              <p class="max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
+                Capture tasks quickly, track progress clearly, and keep your work list looking polished instead of thrown together.
+              </p>
+            </div>
+
+            <div class="grid max-w-xl gap-3 sm:grid-cols-3">
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
+                <p class="text-sm text-slate-400">Fast capture</p>
+                <p class="mt-2 text-lg font-semibold text-white">Add tasks in one line</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
+                <p class="text-sm text-slate-400">Clear status</p>
+                <p class="mt-2 text-lg font-semibold text-white">Track active work</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
+                <p class="text-sm text-slate-400">Reliable storage</p>
+                <p class="mt-2 text-lg font-semibold text-white">Keeps tasks saved</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="rounded-[28px] border border-white/10 bg-slate-900/75 shadow-soft backdrop-blur-xl">
+            <div class="border-b border-white/10 px-6 py-6 sm:px-8">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-sm uppercase tracking-[0.25em] text-violet-300">TaskFlow</p>
+                  <h2 class="mt-2 text-3xl font-semibold text-white">Today&apos;s focus</h2>
+                  <p class="mt-2 text-sm leading-6 text-slate-400">
+                    Plan your tasks, review what matters, and clear completed work.
+                  </p>
+                </div>
+                <div class="hidden rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-right sm:block">
+                  <p class="text-xs uppercase tracking-[0.25em] text-emerald-300">Status</p>
+                  <p class="mt-1 text-sm font-medium text-emerald-200">Ready to work</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-6 px-6 py-6 sm:px-8">
+              <div class="rounded-3xl border border-white/10 bg-white/5 p-3 shadow-lg shadow-black/10">
+                <div class="flex flex-col gap-3 sm:flex-row">
+                  <input
+                    id="taskInput"
+                    type="text"
+                    placeholder="Add a task, goal, or reminder"
+                    class="input h-14 flex-1 rounded-2xl border-0 bg-slate-950/70 px-5 text-base text-white placeholder:text-slate-500 focus:outline-none"
+                  />
+                  <button id="addBtn" class="btn h-14 rounded-2xl border-0 bg-violet-500 px-8 text-base font-semibold text-white hover:bg-violet-400">
+                    Add task
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div class="tabs tabs-boxed h-auto gap-2 rounded-2xl border border-white/10 bg-white/5 p-1">
+                  <button class="tab tab-active rounded-xl px-5 text-sm" data-filter="all">All</button>
+                  <button class="tab rounded-xl px-5 text-sm" data-filter="active">Active</button>
+                  <button class="tab rounded-xl px-5 text-sm" data-filter="completed">Completed</button>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 sm:justify-end">
+                  <span id="taskSummary" class="text-sm font-medium text-slate-300">0 tasks</span>
+                  <button id="clearCompletedBtn" class="btn btn-ghost btn-sm rounded-xl border border-white/10 px-4 text-slate-300 hover:bg-white/10 hover:text-white">
+                    Clear completed
+                  </button>
+                </div>
+              </div>
+
+              <div class="rounded-3xl border border-white/10 bg-slate-950/40 p-4 sm:p-5">
+                <p id="emptyState" class="rounded-2xl border border-dashed border-white/10 px-6 py-12 text-center text-sm leading-6 text-slate-400">
+                  No tasks yet. Add one to start building a cleaner day.
+                </p>
+                <ul id="taskList" class="space-y-3"></ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
